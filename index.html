@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABYSSAL ATOLL — Dive Movie &amp; Reef Showcase | Maldives</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --abyss: #030d14;
+      --deep: #071924;
+      --card: #0c2331;
+      --cream: #f4f8fa;
+      --cyan: #2de2e6;
+      --coral: #ff6b4a;
+      --gold: #e7be6d;
+      --muted: #9eb7c4;
+      --line: rgba(244, 248, 250, 0.14);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: auto; }
+
+    body {
+      background: var(--abyss);
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif { font-family: 'Cormorant Garamond', serif; }
+
+    /* Top Header */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 120;
+      height: 62px;
+      padding: 0 4.5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(3, 13, 20, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav {
+      display: flex;
+      gap: 18px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav a { color: inherit; text-decoration: none; transition: color 0.2s; white-space: nowrap; }
+    .nav a:hover { color: var(--cyan); }
+
+    .hdr-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .film-btn {
+      background: rgba(244, 248, 250, 0.08);
+      color: var(--cream);
+      border: 1px solid rgba(244, 248, 250, 0.25);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .film-btn.playing {
+      background: var(--gold);
+      color: var(--abyss);
+      border-color: var(--gold);
+    }
+    .book-pill {
+      background: var(--coral);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       ACT 1: FULL MOVIE DESCENT (From video_1.mp4)
+       Atoll Zoom -> Boat & Tanks -> Plunge -> Depth Meter -> Reef -> Sharks
+       ===================================================================== */
+    .dive-movie-stage {
+      position: relative;
+      height: 440vh;
+      background: var(--abyss);
+    }
+    .dive-movie-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .movie-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* Scene 0: Aerial Atoll / Coast */
+    .m-scene-atoll {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&w=1900&q=88');
+      background-size: cover;
+      background-position: center;
+      transform: scale(calc(1.03 + min(1, var(--dm, 0) * 5.2) * 0.55));
+      opacity: calc(1 - max(0, (var(--dm, 0) - 0.14) * 6.5));
+      will-change: transform, opacity;
+    }
+
+    /* Scene 1: Dive Boat Deck & Tanks ("Board at seven. In by eight.") */
+    .m-scene-boat {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1900&q=88');
+      background-size: cover;
+      background-position: center;
+      transform: scale(calc(0.92 + max(0, (var(--dm, 0) - 0.10) * 0.85)));
+      opacity: calc(min(1, max(0, (var(--dm, 0) - 0.10) * 6.0)) * (1 - max(0, (var(--dm, 0) - 0.34) * 5.5)));
+      will-change: transform, opacity;
+    }
+
+    /* Scene 2: Ten Metres Down — Coral Reef Wakes Up */
+    .m-scene-reef {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=1900&q=88');
+      background-size: cover;
+      background-position: center;
+      transform: scale(calc(0.94 + max(0, (var(--dm, 0) - 0.30) * 0.65)));
+      opacity: calc(min(1, max(0, (var(--dm, 0) - 0.30) * 5.5)) * (1 - max(0, (var(--dm, 0) - 0.58) * 5.5)));
+      will-change: transform, opacity;
+    }
+
+    /* Scene 3: Past the Wall, the Blue — Deep Ocean & Pelagics */
+    .m-scene-deep {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?auto=format&fit=crop&w=1900&q=88');
+      background-size: cover;
+      background-position: center;
+      transform: scale(calc(0.96 + max(0, (var(--dm, 0) - 0.54) * 0.55)));
+      opacity: max(0, min(1, (var(--dm, 0) - 0.54) * 5.5));
+      filter: saturate(1.15) contrast(1.06);
+      will-change: transform, opacity;
+    }
+
+    .movie-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(90deg, rgba(3, 13, 20, 0.72) 0%, rgba(3, 13, 20, 0.25) 55%, rgba(3, 13, 20, 0.52) 100%);
+      pointer-events: none;
+    }
+
+    /* Left Story Caption & Right Depth Counter (matching video_1.mp4) */
+    .movie-hud {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 1200px;
+      padding: 0 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .movie-story-box {
+      max-width: 520px;
+    }
+    .movie-kicker {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .movie-headline {
+      font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+      font-weight: 400;
+      line-height: 1.03;
+      color: #fff;
+      margin-bottom: 12px;
+      text-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+    .movie-headline em { font-style: italic; color: var(--gold); }
+    .movie-sub {
+      font-size: 14px;
+      color: var(--cream);
+      font-weight: 300;
+      max-width: 420px;
+      opacity: 0.92;
+    }
+
+    .depth-readout {
+      text-align: right;
+      background: rgba(3, 13, 20, 0.62);
+      border: 1px solid rgba(45, 226, 230, 0.28);
+      backdrop-filter: blur(10px);
+      padding: 14px 18px;
+      border-radius: 12px;
+      min-width: 112px;
+    }
+    .depth-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--cyan);
+    }
+    .depth-lbl {
+      font-size: 9px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* =====================================================================
+       ACT 2: DIVE CENTER SHOWCASE (From video_2.mp4)
+       Hero Stats, Safety Pillars, Experiences, Dive Sites, Marine Life,
+       Staggered Gallery, Reviews & WhatsApp Booking Bag
+       ===================================================================== */
+    .showcase-wrap {
+      background: var(--deep);
+      border-top: 1px solid var(--line);
+    }
+
+    .sec-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 88px 5vw;
+    }
+    .sec-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      font-weight: 400;
+      line-height: 1.06;
+      margin-bottom: 14px;
+    }
+    .sec-title em { font-style: italic; color: var(--gold); }
+    .sec-lead {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 300;
+      max-width: 540px;
+      margin-bottom: 34px;
+    }
+
+    /* Stats Strip */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .stat-num { font-size: 28px; font-weight: 700; color: var(--cyan); }
+    .stat-txt { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* Safety & Standards */
+    .standards-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .std-card {
+      background: rgba(3, 13, 20, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 16px;
+    }
+    .std-card strong { display: block; font-size: 13px; color: var(--cream); margin-bottom: 6px; }
+    .std-card span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 300; }
+
+    /* Experiences + WhatsApp Booking Bag */
+    .exp-layout {
+      display: grid;
+      grid-template-columns: 1.6fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s var(--ease), border-color 0.25s;
+    }
+    .exp-card:hover { transform: translateY(-4px); border-color: rgba(45, 226, 230, 0.45); }
+    .exp-img { height: 170px; position: relative; overflow: hidden; }
+    .exp-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .exp-badge {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: rgba(3, 13, 20, 0.82);
+      color: var(--cyan);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .exp-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .exp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .exp-price { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--gold); }
+    .exp-desc { font-size: 12px; color: var(--muted); font-weight: 300; margin-top: 4px; }
+    .add-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(45, 226, 230, 0.45);
+      background: transparent;
+      color: var(--cream);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .add-btn.added {
+      background: var(--cyan);
+      color: var(--abyss);
+      border-color: var(--cyan);
+    }
+
+    .wa-bag {
+      background: var(--abyss);
+      border: 1px solid rgba(45, 226, 230, 0.35);
+      border-radius: 18px;
+      padding: 22px;
+      position: sticky;
+      top: 84px;
+    }
+    .bag-list { margin: 14px 0; display: flex; flex-direction: column; gap: 9px; max-height: 220px; overflow-y: auto; }
+    .bag-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 10px; background: rgba(255,255,255,0.05); font-size: 12px; }
+    .bag-foot { display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px; border-top: 1px solid var(--line); margin-bottom: 14px; }
+    .wa-send-btn {
+      display: block;
+      text-align: center;
+      background: var(--coral);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 12px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    /* Signature Dive Sites */
+    .sites-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .site-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .site-card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .site-info { padding: 18px; }
+    .site-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+    }
+    .site-meta span { display: block; color: var(--muted); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.12em; }
+    .site-meta strong { color: var(--cyan); font-weight: 600; }
+
+    /* Marine Life Encounters */
+    .life-list { display: flex; flex-direction: column; gap: 16px; }
+    .life-row {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .life-row img { width: 100%; height: 136px; object-fit: cover; border-radius: 10px; display: block; }
+    .life-idx { font-size: 10px; letter-spacing: 0.22em; color: var(--cyan); font-weight: 600; margin-bottom: 4px; }
+
+    /* Staggered Underwater Gallery (inspired by video_2.mp4) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .gal-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      border: 1px solid var(--line);
+    }
+    .gal-col-offset { margin-top: 32px; }
+
+    /* Reviews & Final CTA */
+    .rev-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 54px;
+    }
+    .rev-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .rev-card p { font-size: 13px; color: var(--cream); font-weight: 300; margin-bottom: 12px; }
+    .rev-card strong { display: block; font-size: 12px; color: var(--gold); }
+    .rev-card span { font-size: 11px; color: var(--muted); }
+
+    .final-banner {
+      background: linear-gradient(135deg, rgba(45, 226, 230, 0.14), rgba(255, 107, 74, 0.14));
+      border: 1px solid rgba(45, 226, 230, 0.3);
+      border-radius: 22px;
+      padding: 40px 28px;
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .nav { display: none; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .standards-grid { grid-template-columns: repeat(2, 1fr); }
+      .exp-layout { grid-template-columns: 1fr; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .wa-bag { position: static; }
+      .sites-grid { grid-template-columns: 1fr; }
+      .life-row { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gal-col-offset { margin-top: 0; }
+      .rev-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#dive-movie">ABYSSAL ATOLL</a>
+    <nav class="nav">
+      <a href="#dive-movie">Movie</a>
+      <a href="#experiences">Experiences</a>
+      <a href="#sites">Dive Sites</a>
+      <a href="#marine-life">Marine Life</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <div class="hdr-actions">
+      <button id="autoMovieBtn" class="film-btn" type="button" onclick="toggleAutoMovie()">Auto Movie: Off</button>
+      <a class="book-pill" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20a%20dive%20with%20ABYSSAL%20ATOLL." target="_blank">Book Your Dive</a>
+    </div>
+  </header>
+
+  <!-- ACT 1: FULL SMOOTH DIVE MOVIE (video_1.mp4 style) -->
+  <section id="dive-movie" class="dive-movie-stage">
+    <div class="dive-movie-sticky">
+      <div class="movie-canvas-wrap" id="movieCanvasWrap" style="--dm: 0;">
+        <div class="m-scene-atoll"></div>
+        <div class="m-scene-boat"></div>
+        <div class="m-scene-reef"></div>
+        <div class="m-scene-deep"></div>
+        <div class="movie-scrim"></div>
+      </div>
+
+      <div class="movie-hud">
+        <div class="movie-story-box">
+          <div id="mKicker" class="movie-kicker">Scene 01 • Atoll Horizon</div>
+          <h1 id="mHeadline" class="movie-headline serif">From Surface to <em>The Blue.</em></h1>
+          <p id="mSub" class="movie-sub">Scroll or play as a continuous dive film—from morning boat boarding and ten-metre coral reefs to deep pelagic drop-offs.</p>
+        </div>
+
+        <div class="depth-readout">
+          <div id="depthMeters" class="depth-num">0m</div>
+          <div class="depth-lbl">Depth</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 2: DIVE CENTER SHOWCASE (video_2.mp4 style) -->
+  <div class="showcase-wrap">
+    <!-- Stats & Safety Standards -->
+    <section class="sec-container" style="padding-bottom: 48px;">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-num">5,000+</div><div class="stat-txt">Safe Guided Dives</div></div>
+        <div class="stat-box"><div class="stat-num">10+ Yrs</div><div class="stat-txt">Atoll Ocean Experience</div></div>
+        <div class="stat-box"><div class="stat-num">PADI</div><div class="stat-txt">Certified Dive Team</div></div>
+        <div class="stat-box"><div class="stat-num">25+</div><div class="stat-txt">Reefs, Thilas &amp; Kandus</div></div>
+      </div>
+
+      <div class="sec-eyebrow">Safety First</div>
+      <h2 class="sec-title serif">World-Class <em>Standards</em></h2>
+      <div class="standards-grid">
+        <div class="std-card"><strong>Certified Guides</strong><span>Experienced local dive masters &amp; instructors in small groups.</span></div>
+        <div class="std-card"><strong>Emergency Oxygen</strong><span>Full O2 &amp; first-aid kits onboard every boat excursion.</span></div>
+        <div class="std-card"><strong>Serviced Gear</strong><span>Well-maintained BCDs, regulators, wetsuits &amp; 12L tanks.</span></div>
+        <div class="std-card"><strong>Nitrox Ready</strong><span>Enriched air available for longer bottom profiles.</span></div>
+        <div class="std-card"><strong>Small Groups</strong><span>Calm, unhurried underwater pacing tailored to divers.</span></div>
+      </div>
+    </section>
+
+    <!-- Diving Experiences + WhatsApp Booking Brief -->
+    <section id="experiences" class="sec-container">
+      <div class="sec-eyebrow">Diving Experiences</div>
+      <h2 class="sec-title serif">Dives, Courses &amp; <em>Ocean Trips</em></h2>
+      <p class="sec-lead">From first-breath discover dives and multi-tank boat days to night reefs and snorkeling—build your dive plan and book direct on WhatsApp.</p>
+
+      <div class="exp-layout">
+        <div class="exp-grid" id="expGrid"></div>
+
+        <aside class="wa-bag">
+          <div class="sec-eyebrow" style="margin-bottom: 4px;">WhatsApp Dive Brief</div>
+          <h3 class="serif" style="font-size: 26px; font-weight: 400;">Selected Dives</h3>
+          <div class="bag-list" id="bagList">
+            <div style="color: var(--muted); font-size: 12px;">Tap "Add Dive" on any experience to build your quote.</div>
+          </div>
+          <div class="bag-foot">
+            <span style="font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);">Estimate</span>
+            <span id="bagTotal" class="serif" style="font-size: 28px; font-weight: 600; color: var(--gold);">$0</span>
+          </div>
+          <a id="waDiveLink" class="wa-send-btn" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20dives%20with%20ABYSSAL%20ATOLL." target="_blank">
+            Book on WhatsApp
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Signature Dive Sites -->
+    <section id="sites" class="sec-container" style="padding-top: 20px;">
+      <div class="sec-eyebrow">Featured Locations</div>
+      <h2 class="sec-title serif">Signature <em>Dive Sites</em></h2>
+      <div class="sites-grid">
+        <article class="site-card">
+          <img src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=1000&q=85" alt="Coral thila reef" />
+          <div class="site-info">
+            <h3 class="serif" style="font-size: 24px; font-weight: 500;">Emerald Coral Thila</h3>
+            <p style="font-size: 12px; color: var(--muted); font-weight: 300;">Sunlit coral pinnacle alive with anthias, fusiliers, and reef fish.</p>
+            <div class="site-meta">
+              <div><span>Level</span><strong>Beginner–All</strong></div>
+              <div><span>Depth</span><strong>8 – 18m</strong></div>
+              <div><span>Life</span><strong>Reef Fish &amp; Rays</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="site-card">
+          <img src="https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?auto=format&fit=crop&w=1000&q=85" alt="Deep channel drift" />
+          <div class="site-info">
+            <h3 class="serif" style="font-size: 24px; font-weight: 500;">Pelagic Channel Kandu</h3>
+            <p style="font-size: 12px; color: var(--muted); font-weight: 300;">Current-swept atoll channel where sharks, eagle rays, and trevallies cruise.</p>
+            <div class="site-meta">
+              <div><span>Level</span><strong>Certified</strong></div>
+              <div><span>Depth</span><strong>14 – 30m</strong></div>
+              <div><span>Life</span><strong>Sharks &amp; Pelagics</strong></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Marine Life Encounters -->
+    <section id="marine-life" class="sec-container" style="padding-top: 20px;">
+      <div class="sec-eyebrow">Encounters</div>
+      <h2 class="sec-title serif">Marine <em>Life</em></h2>
+      <div class="life-list">
+        <div class="life-row">
+          <img src="https://images.unsplash.com/photo-1591025207163-942350e47db2?auto=format&fit=crop&w=900&q=85" alt="Sea turtle underwater" />
+          <div>
+            <div class="life-idx">01 / 03</div>
+            <h3 class="serif" style="font-size: 24px; font-weight: 500;">Green &amp; Hawksbill Turtles</h3>
+            <p style="font-size: 12.5px; color: var(--muted); font-weight: 300;">Spot turtles gliding over coral slopes and resting along reef ledges.</p>
+          </div>
+        </div>
+        <div class="life-row">
+          <img src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=900&q=85" alt="Reef shark in blue water" />
+          <div>
+            <div class="life-idx">02 / 03</div>
+            <h3 class="serif" style="font-size: 24px; font-weight: 500;">Reef Sharks &amp; Rays</h3>
+            <p style="font-size: 12.5px; color: var(--muted); font-weight: 300;">Watch whitetip, blacktip, and eagle rays sweep past channel drop-offs.</p>
+          </div>
+        </div>
+        <div class="life-row">
+          <img src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=900&q=85" alt="Hard and soft coral gardens" />
+          <div>
+            <div class="life-idx">03 / 03</div>
+            <h3 class="serif" style="font-size: 24px; font-weight: 500;">Vibrant Coral Reefs</h3>
+            <p style="font-size: 12.5px; color: var(--muted); font-weight: 300;">Colorful hard and soft coral formations teeming with reef life.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Staggered Underwater Gallery -->
+    <section id="gallery" class="sec-container" style="padding-top: 20px;">
+      <div class="sec-eyebrow">Portfolio</div>
+      <h2 class="sec-title serif">Underwater <em>Gallery</em></h2>
+      <div class="gallery-grid">
+        <img class="gal-img" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=85" alt="Ocean boat and blue water" />
+        <img class="gal-img gal-col-offset" src="https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?auto=format&fit=crop&w=900&q=85" alt="Diver descending in clear water" />
+        <img class="gal-img" src="https://images.unsplash.com/photo-1591025207163-942350e47db2?auto=format&fit=crop&w=900&q=85" alt="Marine wildlife" />
+      </div>
+    </section>
+
+    <!-- Reviews & Final WhatsApp CTA -->
+    <section id="reviews" class="sec-container" style="padding-top: 20px;">
+      <div class="sec-eyebrow">Reviews</div>
+      <h2 class="sec-title serif">Loved by <em>Divers</em></h2>
+      <div class="rev-grid">
+        <article class="rev-card">
+          <p>"Calm, well-organized dives and super clear communication on WhatsApp from day one."</p>
+          <strong>Hannah M.</strong>
+          <span>Open Water &amp; Reef Dives</span>
+        </article>
+        <article class="rev-card">
+          <p>"Great boat crew, clean gear, and unforgettable channel drifts without rushing."</p>
+          <strong>Tariq A.</strong>
+          <span>Certified Drift Diver</span>
+        </article>
+        <article class="rev-card">
+          <p>"Saw turtles on our very first trip—easy to book and welcoming for beginners."</p>
+          <strong>Claire B.</strong>
+          <span>Discover Scuba &amp; Snorkel</span>
+        </article>
+      </div>
+
+      <div class="final-banner">
+        <div class="sec-eyebrow">Book Your Adventure</div>
+        <h2 class="sec-title serif" style="margin-bottom: 10px;">Ready to Explore <em>the Ocean?</em></h2>
+        <p style="color: var(--muted); font-size: 13px; max-width: 480px; margin: 0 auto 22px;">Reserve your dive spots, tanks, or boat trip directly with our team on WhatsApp.</p>
+        <a class="wa-send-btn" style="display: inline-block; padding: 13px 26px;" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20reserve%20a%20dive%20with%20ABYSSAL%20ATOLL." target="_blank">
+          Chat on WhatsApp
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const movieStage = document.getElementById('dive-movie');
+    const movieWrap = document.getElementById('movieCanvasWrap');
+    const mKicker = document.getElementById('mKicker');
+    const mHeadline = document.getElementById('mHeadline');
+    const mSub = document.getElementById('mSub');
+    const depthMeters = document.getElementById('depthMeters');
+
+    const movieBeats = [
+      {
+        kicker: 'Scene 01 • Atoll Horizon',
+        headline: 'From Surface to <em>The Blue.</em>',
+        sub: 'Scroll or play as a continuous dive film—from morning boat boarding and ten-metre coral reefs to deep pelagic drop-offs.',
+        maxDepth: 0
+      },
+      {
+        kicker: 'Scene 02 • Board at Seven',
+        headline: 'Tanks Ready. <em>Lines Off.</em>',
+        sub: 'Gear checked, briefing clear, and dhoni gliding out toward calm lagoon and channel entries.',
+        maxDepth: 4
+      },
+      {
+        kicker: 'Scene 03 • Ten Metres Down',
+        headline: 'The Reef <em>Wakes Up.</em>',
+        sub: 'Sunlight filters through hard corals, turtles, and schooling reef fish along the shelf.',
+        maxDepth: 16
+      },
+      {
+        kicker: 'Scene 04 • Past the Wall',
+        headline: 'Into <em>Living Blue.</em>',
+        sub: 'Drift along the kandu edge where sharks and rays patrol deep turquoise visibility.',
+        maxDepth: 30
+      }
+    ];
+
+    let curY = window.scrollY;
+    let autoPlay = false;
+    let raf = null;
+
+    function toggleAutoMovie() {
+      autoPlay = !autoPlay;
+      const btn = document.getElementById('autoMovieBtn');
+      btn.textContent = autoPlay ? 'Auto Movie: On' : 'Auto Movie: Off';
+      btn.classList.toggle('playing', autoPlay);
+      if (autoPlay) startMovieLoop();
+    }
+
+    function applyMovieProgress(dm) {
+      movieWrap.style.setProperty('--dm', dm.toFixed(4));
+      const idx = Math.min(movieBeats.length - 1, Math.floor(dm * movieBeats.length));
+      const beat = movieBeats[idx];
+      mKicker.textContent = beat.kicker;
+      mHeadline.innerHTML = beat.headline;
+      mSub.textContent = beat.sub;
+
+      const depthVal = Math.round(dm * 30);
+      depthMeters.textContent = `${depthVal}m`;
+    }
+
+    function startMovieLoop() {
+      cancelAnimationFrame(raf);
+      function tick() {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (autoPlay && window.scrollY < maxScroll - 2) {
+          window.scrollBy(0, 1.35);
+        } else if (autoPlay) {
+          autoPlay = false;
+          const btn = document.getElementById('autoMovieBtn');
+          btn.textContent = 'Auto Movie: Off';
+          btn.classList.remove('playing');
+        }
+
+        curY += (window.scrollY - curY) * 0.14;
+        const start = movieStage.offsetTop;
+        const span = Math.max(1, movieStage.offsetHeight - window.innerHeight);
+        const dm = Math.min(Math.max((curY - start) / span, 0), 1);
+        applyMovieProgress(dm);
+
+        raf = requestAnimationFrame(tick);
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!autoPlay) {
+        curY = window.scrollY;
+        const start = movieStage.offsetTop;
+        const span = Math.max(1, movieStage.offsetHeight - window.innerHeight);
+        const dm = Math.min(Math.max((curY - start) / span, 0), 1);
+        applyMovieProgress(dm);
+      }
+    }, { passive: true });
+
+    startMovieLoop();
+
+    const experiences = [
+      { id: 'discover', badge: 'Beginner', title: 'Discover Scuba Dive', desc: 'Confined skill intro + open-water dive with an instructor.', price: 140, img: 'https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=900&q=85' },
+      { id: 'fun-dives', badge: 'Certified • 2 Tanks', title: 'Morning 2-Tank Boat Dive', desc: 'Two guided reef or thila dives with surface interval & refreshments.', price: 165, img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=85' },
+      { id: 'night-dive', badge: 'Evening', title: 'Night Reef & Torch Dive', desc: 'Explore nocturnal reef life, eels, and corals under dive lights.', price: 95, img: 'https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?auto=format&fit=crop&w=900&q=85' },
+      { id: 'snorkeling', badge: 'All Ages', title: 'Guided Reef Snorkeling', desc: 'Surface excursion over coral gardens with mask, fins & guide.', price: 65, img: 'https://images.unsplash.com/photo-1591025207163-942350e47db2?auto=format&fit=crop&w=900&q=85' }
+    ];
+
+    const selected = new Map();
+    const expGrid = document.getElementById('expGrid');
+    const bagList = document.getElementById('bagList');
+    const bagTotal = document.getElementById('bagTotal');
+    const waDiveLink = document.getElementById('waDiveLink');
+
+    function updateBag() {
+      if (selected.size === 0) {
+        bagList.innerHTML = '<div style="color: var(--muted); font-size: 12px;">Tap "Add Dive" on any experience to build your quote.</div>';
+        bagTotal.textContent = '$0';
+        waDiveLink.href = 'https://wa.me/9607725955?text=' + encodeURIComponent('Assalaamu Alaikum! I would like to book dives with ABYSSAL ATOLL.');
+        return;
+      }
+      let sum = 0;
+      const lines = [];
+      bagList.innerHTML = '';
+      selected.forEach((item) => {
+        sum += item.price;
+        lines.push(`- ${item.title} ($${item.price})`);
+        const row = document.createElement('div');
+        row.className = 'bag-item';
+        row.innerHTML = `<span>${item.title}</span><strong style="color: var(--gold);">$${item.price}</strong>`;
+        bagList.appendChild(row);
+      });
+      bagTotal.textContent = `$${sum}`;
+      const msg = `Assalaamu Alaikum! I would like to book with ABYSSAL ATOLL:\n${lines.join('\n')}\nEstimate: $${sum}`;
+      waDiveLink.href = `https://wa.me/9607725955?text=${encodeURIComponent(msg)}`;
+    }
+
+    experiences.forEach((item) => {
+      const card = document.createElement('article');
+      card.className = 'exp-card';
+      card.innerHTML = `
+        <div class="exp-img">
+          <img src="${item.img}" alt="${item.title}" />
+          <span class="exp-badge">${item.badge}</span>
+        </div>
+        <div class="exp-body">
+          <div>
+            <div class="exp-top">
+              <h3 class="serif" style="font-size: 21px; font-weight: 500;">${item.title}</h3>
+              <span class="exp-price">$${item.price}</span>
+            </div>
+            <p class="exp-desc">${item.desc}</p>
+          </div>
+          <button class="add-btn" type="button">Add Dive</button>
+        </div>
+      `;
+
+      const btn = card.querySelector('.add-btn');
+      btn.addEventListener('click', () => {
+        if (selected.has(item.id)) {
+          selected.delete(item.id);
+          btn.textContent = 'Add Dive';
+          btn.classList.remove('added');
+        } else {
+          selected.set(item.id, item);
+          btn.textContent = 'Added ✓';
+          btn.classList.add('added');
+        }
+        updateBag();
+      });
+
+      expGrid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
